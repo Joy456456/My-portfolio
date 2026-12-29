@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#030305" />
+  <meta name="description" content="The personal portfolio of MD. Shahriar Hossain Joy, a student from Bangladesh interested in gaming, technology, business, coding, and trading." />
+  <title>SHAHRIAR JOY — Student &amp; Digital Explorer</title>
+
+  <!-- Primary Font: Inter | Technical Telemetry: JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Instant Pre-Paint Theme Hydrator (Zero FOUC) -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('joy-portfolio-theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Tailwind Rich Dark (Obsidian/Carbon/Champagne) + Rich White (Limestone/Gallery/Burnished Bronze) Tokens -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            /* Rich Dark Architecture */
+            void: '#030305',
+            carbon: '#090A0F',
+            graphite: '#11131C',
+            slateux: '#191C29',
+            /* Rich White Architecture */
+            limestone: '#F4F1EA',
+            parchment: '#EAE5DA',
+            gallery: '#FFFFFF',
+            charcoal: '#0B0C10',
+            /* Luxury Gold Spectrum */
+            champagne: {
+              200: '#FBF0C9',
+              300: '#F2D883',
+              400: '#E5C158',
+              500: '#C99B2E',
+              600: '#9E7318',
+              700: '#7C580E',
+            },
+            /* Accent Telemetry Colors */
+            emeraldtx: {
+              400: '#34D399',
+              500: '#10B981',
+              600: '#047857',
+            },
+            cobalt: {
+              400: '#818CF8',
+              500: '#6366F1',
+              600: '#4338CA',
+            },
+          },
+          keyframes: {
+            shimmerGold: {
+              '0%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+              '100%': { backgroundPosition: '0% 50%' },
+            },
+            floatGentle: {
+              '0%, 100%': { transform: 'translate3d(0, 0px, 0)' },
+              '50%': { transform: 'translate3d(0, -8px, 0)' },
+            },
+            spinSlow: {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' },
+            },
+          },
+          animation: {
+            shimmerGold: 'shimmerGold 8s ease infinite',
+            floatGentle: 'floatGentle 6s ease-in-out infinite',
+            spinSlow: 'spinSlow 26s linear infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Minimal Hardware-Accelerated Visual Effects & Structural Helpers -->
+  <style>
+    html, body {
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Refined Dual-Theme Scrollbar */
+    ::-webkit-scrollbar { width: 7px; }
+    html.dark ::-webkit-scrollbar-track { background: #030305; }
+    html.dark ::-webkit-scrollbar-thumb { background: #1D2030; border-radius: 9999px; }
+    html.dark ::-webkit-scrollbar-thumb:hover { background: #C99B2E; }
+    html:not(.dark) ::-webkit-scrollbar-track { background: #F4F1EA; }
+    html:not(.dark) ::-webkit-scrollbar-thumb { background: #CFC8B8; border-radius: 9999px; }
+    html:not(.dark) ::-webkit-scrollbar-thumb:hover { background: #9E7318; }
+
+    /* Architectural Precision Grid Backdrop (Static GPU Layer, Zero Repaint) */
+    .swiss-grid {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(158, 115, 24, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(158, 115, 24, 0.055) 1px, transparent 1px);
+    }
+    html.dark .swiss-grid {
+      background-image:
+        linear-gradient(to right, rgba(229, 193, 88, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(229, 193, 88, 0.045) 1px, transparent 1px);
+    }
+
+    /* Metallic Gold Editorial Gradient Text */
+    .gold-foil {
+      background-size: 200% auto;
+      background-image: linear-gradient(110deg, #8B6410 0%, #CFA135 35%, #7C580E 65%, #CFA135 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html.dark .gold-foil {
+      background-image: linear-gradient(110deg, #FBF0C9 0%, #E5C158 38%, #FFF7DC 54%, #C99B2E 100%);
+    }
+
+    /* GPU Scroll-Reveal Transition */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Interactive Magnetic Spotlight Layer on Bento Cards */
+    .bento-tile {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .bento-tile::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        460px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(158, 115, 24, 0.10),
+        transparent 60%
+      );
+    }
+    html.dark .bento-tile::after {
+      background: radial-gradient(
+        460px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(229, 193, 88, 0.14),
+        transparent 60%
+      );
+    }
+    .bento-tile:hover::after {
+      opacity: 1;
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .animate-shimmerGold, .animate-floatGentle, .animate-spinSlow {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-limestone dark:bg-void text-charcoal dark:text-zinc-100 font-sans transition-colors duration-300 selection:bg-champagne-500/30 selection:text-champagne-700 dark:selection:text-champagne-200 relative">
+
+  <!-- =========================================================
+       TOP HAIRLINE READING PROGRESS BAR (GPU ScaleX)
+       ========================================================= -->
+  <div aria-hidden="true" class="fixed top-0 inset-x-0 h-[2px] z-50 pointer-events-none">
+    <div id="scrollProgress" class="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-champagne-600 via-champagne-400 to-champagne-200 will-change-transform"></div>
+  </div>
+
+  <!-- =========================================================
+       WHISPER-QUIET AMBIENT DEPTH BACKDROP (Zero-Lag Layer)
+       ========================================================= -->
+  <div aria-hidden="true" class="swiss-grid fixed inset-0 pointer-events-none z-0 opacity-60"></div>
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-56 right-1/4 w-[34rem] h-[34rem] rounded-full bg-champagne-400/12 dark:bg-champagne-500/[0.07] blur-3xl"></div>
+    <div class="absolute bottom-0 -left-44 w-[28rem] h-[28rem] rounded-full bg-cobalt-500/[0.07] dark:bg-cobalt-500/[0.06] blur-3xl"></div>
+  </div>
+
+  <!-- =========================================================
+       MINIMAL TOAST NOTIFICATION (Replaces alert() cleanly)
+       ========================================================= -->
+  <div id="toastBox" role="status" aria-live="polite" class="fixed top-20 right-4 sm:right-6 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300 max-w-xs sm:max-w-sm">
+    <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-gallery/95 dark:bg-graphite/95 border border-black/10 dark:border-champagne-500/35 shadow-2xl shadow-black/15 dark:shadow-black/80 backdrop-blur-xl">
+      <span id="toastIcon" class="flex-shrink-0 w-6 h-6 rounded-full bg-champagne-500/15 text-champagne-600 dark:text-champagne-400 flex items-center justify-center">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </span>
+      <p id="toastMessage" class="text-xs sm:text-sm font-medium text-charcoal dark:text-zinc-100">Ready</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CLEAN DETAIL SPOTLIGHT MODAL (Click Any Skill or Interest)
+       ========================================================= -->
+  <div id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/65 dark:bg-void/80 backdrop-blur-md">
+    <div id="modalPanel" class="relative w-full max-w-lg rounded-3xl bg-gallery dark:bg-carbon border border-black/10 dark:border-white/12 p-6 sm:p-8 shadow-2xl transform transition-all duration-200 scale-95 opacity-0">
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-2.5">
+          <span id="modalIndex" class="text-xs font-mono font-bold text-champagne-700 dark:text-champagne-400">01</span>
+          <span class="w-4 h-px bg-black/15 dark:bg-white/20"></span>
+          <span id="modalCategory" class="text-[11px] font-mono uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Domain</span>
+        </div>
+        <button id="modalCloseBtn" type="button" aria-label="Close" class="p-2 rounded-xl bg-parchment/80 dark:bg-graphite hover:bg-champagne-500/20 text-charcoal dark:text-zinc-200 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <h3 id="modalTitle" class="text-2xl sm:text-3xl font-black tracking-tight text-charcoal dark:text-white mb-3">Title</h3>
+      <p id="modalSummary" class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed mb-6">Description</p>
+
+      <div id="modalTags" class="flex flex-wrap gap-2 mb-7"></div>
+
+      <div class="flex items-center justify-between gap-3 pt-4 border-t border-black/[0.07] dark:border-white/[0.08]">
+        <button id="modalPrevBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-parchment/80 dark:bg-graphite hover:border-champagne-500/50 border border-transparent text-charcoal dark:text-zinc-200 transition-all">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span>Prev</span>
+        </button>
+        <span id="modalCounter" class="text-[11px] font-mono text-zinc-500">1 / 6</span>
+        <button id="modalNextBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-charcoal dark:bg-champagne-400 text-gallery dark:text-void hover:opacity-90 transition-all">
+          <span>Next</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SINGLE MINIMAL GLASS NAVIGATION HEADER
+       ========================================================= -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-limestone/80 dark:bg-void/75 backdrop-blur-xl border-b border-black/[0.06] dark:border-white/[0.07] transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Monogram -->
+      <a href="#home" class="group flex items-center gap-3">
+        <span class="w-8 h-8 rounded-lg bg-charcoal dark:bg-gallery text-champagne-400 dark:text-void flex items-center justify-center font-black text-xs tracking-tighter transition-transform duration-300 group-hover:scale-105">
+          SJ
+        </span>
+        <span class="text-sm font-bold tracking-tight text-charcoal dark:text-white">
+          JOY<span class="text-champagne-600 dark:text-champagne-400">.</span>
+        </span>
+      </a>
+
+      <!-- Minimal Center Links (Desktop) -->
+      <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-7 text-xs font-medium tracking-wide">
+        <a href="#about" data-nav="about" class="nav-link text-zinc-500 dark:text-zinc-400 hover:text-charcoal dark:hover:text-white transition-colors">About</a>
+        <a href="#skills" data-nav="skills" class="nav-link text-zinc-500 dark:text-zinc-400 hover:text-charcoal dark:hover:text-white transition-colors">Skills</a>
+        <a href="#interests" data-nav="interests" class="nav-link text-zinc-500 dark:text-zinc-400 hover:text-charcoal dark:hover:text-white transition-colors">Interests</a>
+        <a href="#comments" data-nav="comments" class="nav-link text-zinc-500 dark:text-zinc-400 hover:text-charcoal dark:hover:text-white transition-colors">Comments</a>
+        <a href="#contact" data-nav="contact" class="nav-link text-zinc-500 dark:text-zinc-400 hover:text-charcoal dark:hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right: Rich Dark / Rich White Toggle + Mobile Trigger -->
+      <div class="flex items-center gap-2">
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle Rich Dark and Rich White Mode"
+          class="group inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-gallery/90 dark:bg-graphite/90 border border-black/10 dark:border-white/12 hover:border-champagne-500/60 active:scale-95 transition-all"
+        >
+          <span class="hidden dark:flex items-center gap-1.5 text-champagne-300">
+            <svg class="w-3.5 h-3.5 transition-transform duration-500 group-hover:rotate-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <span class="text-[11px] font-medium text-zinc-200">White</span>
+          </span>
+          <span class="flex dark:hidden items-center gap-1.5 text-charcoal">
+            <svg class="w-3.5 h-3.5 text-champagne-600 transition-transform duration-500 group-hover:-rotate-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+            <span class="text-[11px] font-medium text-charcoal">Dark</span>
+          </span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" class="md:hidden p-2 rounded-xl bg-gallery/90 dark:bg-graphite/90 border border-black/10 dark:border-white/12 text-charcoal dark:text-zinc-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Clean Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-black/[0.06] dark:border-white/[0.07] bg-gallery/95 dark:bg-carbon/95 backdrop-blur-xl">
+      <div class="max-w-6xl mx-auto px-5 py-4 flex flex-col gap-1 text-sm font-medium">
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-xl text-charcoal dark:text-white hover:bg-parchment dark:hover:bg-graphite transition-colors">About</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-xl text-zinc-600 dark:text-zinc-300 hover:bg-parchment dark:hover:bg-graphite transition-colors">Skills</a>
+        <a href="#interests" class="mobile-nav-link px-3 py-2.5 rounded-xl text-zinc-600 dark:text-zinc-300 hover:bg-parchment dark:hover:bg-graphite transition-colors">Interests</a>
+        <a href="#comments" class="mobile-nav-link px-3 py-2.5 rounded-xl text-zinc-600 dark:text-zinc-300 hover:bg-parchment dark:hover:bg-graphite transition-colors">Comments</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-xl text-champagne-700 dark:text-champagne-400 hover:bg-parchment dark:hover:bg-graphite transition-colors">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Flow -->
+  <main class="relative z-10">
+
+    <!-- =========================================================
+         SECTION 1: MINIMAL IMMERSIVE HERO
+         (Interactive 3D Geodesic Atmosphere + 3D Identity Monolith)
+         ========================================================= -->
+    <section id="home" class="relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28 lg:min-h-[92vh] flex items-center">
+      <!-- Whisper-Quiet Interactive 3D Geodesic Canvas (Auto-Pauses Offscreen) -->
+      <canvas id="ambientCanvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-80 dark:opacity-90"></canvas>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column: Refined Editorial Typography -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.22em] text-champagne-700 dark:text-champagne-400 font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldtx-400"></span>
+              <span>Student &bull; Bangladesh</span>
+            </div>
+
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] font-black tracking-[-0.04em] leading-[0.94] text-charcoal dark:text-white">
+              Hey, I&apos;m<br />
+              <span class="gold-foil animate-shimmerGold">Shahriar Joy.</span>
+            </h1>
+
+            <div class="space-y-3.5 max-w-xl">
+              <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed font-normal">
+                I&apos;m a student interested in <span class="text-charcoal dark:text-white font-semibold">gaming, technology, and business</span>. I enjoy exploring new ideas and building my skills in the digital world.
+              </p>
+              <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed border-l-2 border-champagne-500/70 pl-4">
+                Explore more. Learn continuously. Turn <span class="text-charcoal dark:text-zinc-100 font-medium">curiosity into real-world skills</span>.
+              </p>
+            </div>
+
+            <!-- Clean Dual Actions -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#interests" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold bg-charcoal dark:bg-champagne-400 text-gallery dark:text-void hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-black/10 dark:shadow-champagne-500/10">
+                <span>Explore My World</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold bg-gallery/80 dark:bg-graphite/80 border border-black/10 dark:border-white/12 hover:border-champagne-500/60 text-charcoal dark:text-white backdrop-blur-md active:scale-95 transition-all">
+                <span>Connect With Me</span>
+              </a>
+            </div>
+
+            <!-- Quiet Minimalist Pillars Strip -->
+            <div class="pt-6 border-t border-black/[0.08] dark:border-white/[0.09] grid grid-cols-3 gap-4 max-w-md">
+              <div>
+                <p class="text-lg sm:text-xl font-black tracking-tight text-charcoal dark:text-white">Gaming</p>
+                <p class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">Play &bull; Explore</p>
+              </div>
+              <div>
+                <p class="text-lg sm:text-xl font-black tracking-tight text-champagne-700 dark:text-champagne-400">Coding</p>
+                <p class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">Create Things</p>
+              </div>
+              <div>
+                <p class="text-lg sm:text-xl font-black tracking-tight text-charcoal dark:text-white">Growth</p>
+                <p class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">Keep Learning</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 3D-Tilt Architectural Identity Monolith -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div id="portraitStage" class="relative w-full max-w-sm sm:max-w-[400px] aspect-[4/5] rounded-[2rem] bg-gallery dark:bg-carbon border border-black/10 dark:border-white/12 p-2.5 shadow-2xl shadow-black/15 dark:shadow-black/80 transition-transform duration-300 ease-out will-change-transform group">
+              <div class="relative w-full h-full rounded-[1.55rem] overflow-hidden bg-gradient-to-br from-charcoal via-carbon to-graphite dark:from-graphite dark:via-carbon dark:to-void text-white p-7 flex flex-col justify-between">
+                <!-- Subtle Specular Hover Sheen -->
+                <div id="portraitSheen" aria-hidden="true" class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+
+                <!-- Architectural Geometric Orbital Accent -->
+                <svg aria-hidden="true" viewBox="0 0 260 260" class="absolute -right-14 -top-14 w-64 h-64 opacity-20 pointer-events-none animate-spinSlow">
+                  <circle cx="130" cy="130" r="108" fill="none" stroke="#E5C158" stroke-width="0.8" stroke-dasharray="4 6" />
+                  <circle cx="130" cy="130" r="76" fill="none" stroke="#E5C158" stroke-width="0.6" />
+                  <circle cx="130" cy="22" r="3" fill="#E5C158" />
+                </svg>
+
+                <!-- Top Label -->
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="text-[11px] font-mono uppercase tracking-[0.22em] text-champagne-300">Digital Explorer</span>
+                  <span class="w-2 h-2 rounded-full bg-emeraldtx-400"></span>
+                </div>
+
+                <!-- Center Architectural Emblem -->
+                <div class="relative z-10 my-auto py-4">
+                  <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-zinc-400 mb-2">Personal Dossier</p>
+                  <div class="text-6xl sm:text-7xl font-black tracking-[-0.06em] leading-none">
+                    <span class="gold-foil">JOY</span><span class="text-white">.</span>
+                  </div>
+                  <p class="mt-4 text-sm text-zinc-300 leading-relaxed max-w-[260px]">
+                    Turning curiosity in gaming, code, and markets into lasting digital craft.
+                  </p>
+                </div>
+
+                <!-- Bottom Identity Footer -->
+                <div class="relative z-10 pt-4 border-t border-white/10 flex items-end justify-between gap-2">
+                  <div>
+                    <p class="text-sm font-bold text-white tracking-tight">MD. Shahriar Hossain Joy</p>
+                    <p class="text-[11px] font-mono text-champagne-300/90 mt-0.5">Bangladesh &bull; Web &amp; Trading</p>
+                  </div>
+                  <span class="text-[11px] font-mono text-zinc-400">01</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: ABOUT ME (MINIMAL EDITORIAL BENTO)
+         ========================================================= -->
+    <section id="about" class="py-20 sm:py-28 border-t border-black/[0.07] dark:border-white/[0.07]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+
+        <div class="reveal max-w-xl mb-12">
+          <p class="text-xs font-mono uppercase tracking-[0.22em] text-champagne-700 dark:text-champagne-400 font-semibold mb-3">Get to know me</p>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-charcoal dark:text-white leading-tight">
+            A Little About <span class="gold-foil">Joy.</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+            A student from Bangladesh with a curious mind and an interest in the digital world.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left Highlight Monolith -->
+          <div class="reveal bento-tile lg:col-span-5 p-7 sm:p-8 rounded-3xl bg-gradient-to-br from-charcoal via-carbon to-graphite dark:from-graphite dark:via-carbon dark:to-void text-white border border-champagne-500/35 shadow-xl flex flex-col justify-between min-h-[260px]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-champagne-300 uppercase tracking-[0.18em]">Mindset</span>
+              <svg class="w-5 h-5 text-champagne-300/80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-6 4h8M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+            </div>
+            <p class="text-2xl sm:text-3xl font-black tracking-tight leading-snug text-white my-8">
+              Explore more. Learn continuously. Turn curiosity into <span class="gold-foil">skills.</span>
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/10 text-xs font-mono text-zinc-200">Gaming</span>
+              <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/10 text-xs font-mono text-zinc-200">Technology</span>
+              <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/10 text-xs font-mono text-zinc-200">Business</span>
+            </div>
+          </div>
+
+          <!-- Right Bio & Current Focus -->
+          <div class="reveal bento-tile lg:col-span-7 p-7 sm:p-9 rounded-3xl bg-gallery/90 dark:bg-carbon/90 border border-black/[0.08] dark:border-white/[0.09] shadow-sm flex flex-col justify-between gap-6">
+            <div class="space-y-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+              <p>
+                I&apos;m <strong class="text-charcoal dark:text-white font-semibold">MD. Shahriar Hossain Joy</strong>, a student based in Bangladesh. I&apos;m deeply interested in gaming, technology, and business, and I love discovering how digital ecosystems operate behind the scenes.
+              </p>
+              <p>
+                I&apos;m currently exploring coding and trading as core areas to expand my knowledge base. This website serves as my personal space on the internet&mdash;a central hub to introduce myself, document my journey, and share my interests as I grow professionally and personally.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-limestone dark:bg-void border border-black/[0.07] dark:border-champagne-500/25 flex items-start gap-4">
+              <span class="w-9 h-9 rounded-xl bg-champagne-500/15 text-champagne-700 dark:text-champagne-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>
+              </span>
+              <div>
+                <p class="text-xs font-mono uppercase tracking-[0.18em] text-champagne-700 dark:text-champagne-400 font-semibold">Current Focus</p>
+                <p class="text-sm text-zinc-600 dark:text-zinc-300 mt-1 leading-relaxed">
+                  Learning fundamentals of web development, experimenting with code, and working toward actionable goals.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: SKILLS (INTERACTIVE BENTO CARDS)
+         ========================================================= -->
+    <section id="skills" class="py-20 sm:py-28 border-t border-black/[0.07] dark:border-white/[0.07]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+
+        <div class="reveal max-w-xl mb-12">
+          <p class="text-xs font-mono uppercase tracking-[0.22em] text-champagne-700 dark:text-champagne-400 font-semibold mb-3">What I&apos;m exploring</p>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-charcoal dark:text-white leading-tight">
+            My <span class="gold-foil">Skills.</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+            Areas I&apos;m actively interested in developing. Click any card to inspect details.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- 01. Gaming -->
+          <article data-id="gaming" tabindex="0" class="detail-tile reveal bento-tile cursor-pointer p-7 rounded-3xl bg-gallery/90 dark:bg-carbon/90 border border-black/[0.08] dark:border-white/[0.09] hover:border-champagne-500/50 transition-all duration-300 hover:-translate-y-1 shadow-sm flex flex-col justify-between min-h-[225px]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-champagne-700 dark:text-champagne-400">01 &mdash; Skill</span>
+              <span class="w-10 h-10 rounded-xl bg-champagne-500/12 text-champagne-700 dark:text-champagne-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12h4m-2-2v4m7-3h.01M17 13h.01M6.5 6h11a4.5 4.5 0 014.37 5.56l-1 4.2A3 3 0 0117.95 18a2.5 2.5 0 01-2.12-1.18L14.5 15h-5l-1.33 1.82A2.5 2.5 0 016.05 18a3 3 0 01-2.92-2.24l-1-4.2A4.5 4.5 0 016.5 6z"/></svg>
+              </span>
+            </div>
+            <div class="mt-6">
+              <h3 class="text-xl font-extrabold text-charcoal dark:text-white">Gaming</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+                Exploring game mechanics, gameplay loops, and the innovative technology driving interactive virtual worlds.
+              </p>
+            </div>
+          </article>
+
+          <!-- 02. Coding -->
+          <article data-id="coding" tabindex="0" class="detail-tile reveal bento-tile cursor-pointer p-7 rounded-3xl bg-gradient-to-br from-charcoal via-carbon to-graphite dark:from-graphite dark:via-carbon dark:to-void text-white border border-champagne-500/35 hover:border-champagne-400 transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between min-h-[225px]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-champagne-300">02 &mdash; Core Skill</span>
+              <span class="w-10 h-10 rounded-xl bg-champagne-400/15 text-champagne-300 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+              </span>
+            </div>
+            <div class="mt-6">
+              <h3 class="text-xl font-extrabold text-white">Coding</h3>
+              <p class="text-sm text-zinc-300 mt-2 leading-relaxed">
+                Learning the syntax and logic required to create websites and turn abstract ideas into functional digital projects.
+              </p>
+            </div>
+          </article>
+
+          <!-- 03. Trading -->
+          <article data-id="trading" tabindex="0" class="detail-tile reveal bento-tile cursor-pointer p-7 rounded-3xl bg-gallery/90 dark:bg-carbon/90 border border-black/[0.08] dark:border-white/[0.09] hover:border-emeraldtx-500/50 transition-all duration-300 hover:-translate-y-1 shadow-sm flex flex-col justify-between min-h-[225px]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-emeraldtx-600 dark:text-emeraldtx-400">03 &mdash; Skill</span>
+              <span class="w-10 h-10 rounded-xl bg-emeraldtx-500/12 text-emeraldtx-600 dark:text-emeraldtx-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5"/></svg>
+              </span>
+            </div>
+            <div class="mt-6">
+              <h3 class="text-xl font-extrabold text-charcoal dark:text-white">Trading</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+                Studying market structures, risk management, and financial concepts through continuous observation and practice.
+              </p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: INTERESTS (MINIMAL CURATED BENTO)
+         ========================================================= -->
+    <section id="interests" class="py-20 sm:py-28 border-t border-black/[0.07] dark:border-white/[0.07]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+
+        <div class="reveal max-w-xl mb-12">
+          <p class="text-xs font-mono uppercase tracking-[0.22em] text-champagne-700 dark:text-champagne-400 font-semibold mb-3">Things I enjoy</p>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-charcoal dark:text-white leading-tight">
+            My <span class="gold-foil">Interests.</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+            Topics that keep me naturally curious and motivate me to explore further.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- 04. Game Lore -->
+          <article data-id="gamelore" tabindex="0" class="detail-tile reveal bento-tile cursor-pointer p-7 rounded-3xl bg-gallery/90 dark:bg-carbon/90 border border-black/[0.08] dark:border-white/[0.09] hover:border-cobalt-500/50 transition-all duration-300 hover:-translate-y-1 shadow-sm flex flex-col justify-between min-h-[205px]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">04 &mdash; Worlds</span>
+              <svg class="w-5 h-5 text-cobalt-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <div class="mt-6">
+              <h3 class="text-xl font-bold text-charcoal dark:text-white">Game Lore</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+                Diving deep into the stories and world-building of vast game universes.
+              </p>
+            </div>
+          </article>
+
+          <!-- 05. Tech Hardware -->
+          <article data-id="hardware" tabindex="0" class="detail-tile reveal bento-tile cursor-pointer p-7 rounded-3xl bg-gallery/90 dark:bg-carbon/90 border border-black/[0.08] dark:border-white/[0.09] hover:border-emeraldtx-500/50 transition-all duration-300 hover:-translate-y-1 shadow-sm flex flex-col justify-between min-h-[205px]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">05 &mdash; Systems</span>
+              <svg class="w-5 h-5 text-emeraldtx-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path stroke-linecap="round" d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg>
+            </div>
+            <div class="mt-6">
+              <h3 class="text-xl font-bold text-charcoal dark:text-white">Tech Hardware</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+                Following the latest developments in PC components and smart devices.
+              </p>
+            </div>
+          </article>
+
+          <!-- 06. Startups -->
+          <article data-id="startups" tabindex="0" class="detail-tile reveal bento-tile cursor-pointer p-7 rounded-3xl bg-gradient-to-br from-gallery via-gallery to-champagne-200/40 dark:from-carbon dark:via-carbon dark:to-champagne-500/[0.11] border border-champagne-500/30 hover:border-champagne-400 transition-all duration-300 hover:-translate-y-1 shadow-sm flex flex-col justify-between min-h-[205px]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-champagne-700 dark:text-champagne-400">06 &mdash; Ventures</span>
+              <svg class="w-5 h-5 text-champagne-600 dark:text-champagne-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2a7 7 0 00-4 12.74V17a1 1 0 001 1h6a1 1 0 001-1v-2.26A7 7 0 0012 2zm-2 19h4"/></svg>
+            </div>
+            <div class="mt-6">
+              <h3 class="text-xl font-bold text-charcoal dark:text-white">Startups</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-300 mt-2 leading-relaxed">
+                Learning how innovative ideas transform into successful businesses.
+              </p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: COMMUNITY COMMENTS (GISCUS INTEGRATION)
+         ========================================================= -->
+    <section id="comments" class="py-20 sm:py-28 border-t border-black/[0.07] dark:border-white/[0.07]">
+      <div class="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-xl mx-auto mb-10">
+          <p class="text-xs font-mono uppercase tracking-[0.22em] text-champagne-700 dark:text-champagne-400 font-semibold mb-3">Join the conversation</p>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-charcoal dark:text-white leading-tight">
+            Leave a <span class="gold-foil">Comment.</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+            Have a thought, suggestion, or just want to say hi? Drop a comment below using your GitHub account.
+          </p>
+        </div>
+
+        <div class="reveal rounded-[2rem] bg-gallery/90 dark:bg-carbon/90 border border-black/[0.09] dark:border-white/[0.1] p-5 sm:p-8 shadow-xl shadow-black/[0.04] dark:shadow-black/70 min-h-[260px]">
+          <!-- Preserved Giscus Integration (Auto-Syncs with Rich Dark / Rich White Toggle) -->
+          <script src="https://giscus.app/client.js"
+            data-repo="Joy456456/My-portfolio"
+            data-repo-id="R_kgDOVNhcLQ"
+            data-category="General"
+            data-category-id="DIC_kwDOVNhcLc4DI9fd"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="top"
+            data-theme="transparent_dark"
+            data-lang="en"
+            crossorigin="anonymous"
+            async>
+          </script>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7: MINIMAL CONTACT DESK
+         ========================================================= -->
+    <section id="contact" class="py-20 sm:py-28 border-t border-black/[0.07] dark:border-white/[0.07]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="reveal rounded-[2rem] bg-gallery/90 dark:bg-carbon/90 border border-black/[0.09] dark:border-white/[0.1] p-6 sm:p-10 lg:p-12 shadow-xl shadow-black/[0.04] dark:shadow-black/70">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+            <!-- Left: Direct Contact Channels -->
+            <div class="lg:col-span-5 space-y-5">
+              <div>
+                <p class="text-xs font-mono uppercase tracking-[0.22em] text-champagne-700 dark:text-champagne-400 font-semibold mb-3">Find me online</p>
+                <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-charcoal dark:text-white">
+                  Let&apos;s <span class="gold-foil">Connect.</span>
+                </h2>
+                <p class="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Follow my online profiles or send me an email. I&apos;m always open to discussing new ideas, tech, or just having a good chat.
+                </p>
+              </div>
+
+              <!-- Email Row (Copy + Mailto) -->
+              <div class="p-4 rounded-2xl bg-limestone dark:bg-void border border-black/[0.07] dark:border-white/[0.08] flex items-center justify-between gap-3">
+                <a href="mailto:shahriarhossenmd18@gmail.com" class="min-w-0 group">
+                  <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Email</p>
+                  <p class="text-sm font-semibold text-charcoal dark:text-white group-hover:text-champagne-600 dark:group-hover:text-champagne-400 truncate mt-0.5 transition-colors">shahriarhossenmd18@gmail.com</p>
+                </a>
+                <button type="button" data-copy-email class="flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-charcoal dark:bg-champagne-400 text-gallery dark:text-void hover:opacity-90 active:scale-95 transition-all">
+                  Copy
+                </button>
+              </div>
+
+              <!-- Social Links Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+                <!-- Facebook -->
+                <a
+                  href="https://www.facebook.com/profile.php?id=61592486645099"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group p-3.5 rounded-2xl bg-limestone dark:bg-void border border-black/[0.07] dark:border-white/[0.08] hover:border-blue-500/50 flex items-center justify-between gap-3 transition-colors"
+                >
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-blue-500/12 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Facebook</p>
+                      <p class="text-sm font-semibold text-charcoal dark:text-white truncate">Shahriar Joy</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-medium text-zinc-500 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all">&nearr;</span>
+                </a>
+
+                <!-- Instagram -->
+                <a
+                  href="https://www.instagram.com/_3498188?exln=dWgxbmFpY2dhZDVr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group p-3.5 rounded-2xl bg-limestone dark:bg-void border border-black/[0.07] dark:border-white/[0.08] hover:border-pink-500/50 flex items-center justify-between gap-3 transition-colors"
+                >
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-pink-500/12 text-pink-600 dark:text-pink-300 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Instagram</p>
+                      <p class="text-sm font-semibold text-charcoal dark:text-white truncate">@_3498188</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-medium text-zinc-500 group-hover:text-pink-500 group-hover:translate-x-0.5 transition-all">&nearr;</span>
+                </a>
+
+                <!-- YouTube -->
+                <a
+                  href="https://www.youtube.com/@AANOMALY"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group p-3.5 rounded-2xl bg-limestone dark:bg-void border border-black/[0.07] dark:border-white/[0.08] hover:border-red-500/50 flex items-center justify-between gap-3 transition-colors"
+                >
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-red-500/12 text-red-600 dark:text-red-400 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">YouTube</p>
+                      <p class="text-sm font-semibold text-charcoal dark:text-white truncate">@AANOMALY</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-medium text-zinc-500 group-hover:text-red-500 group-hover:translate-x-0.5 transition-all">&nearr;</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right: Clean 3-Field Dispatch Form -->
+            <div class="lg:col-span-7">
+              <form id="contactForm" novalidate class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="senderName" class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">Name</label>
+                    <input id="senderName" type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-limestone dark:bg-void border border-black/10 dark:border-white/10 text-sm text-charcoal dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-champagne-500 transition-colors"/>
+                  </div>
+                  <div>
+                    <label for="senderEmail" class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">Email</label>
+                    <input id="senderEmail" type="email" required placeholder="you@domain.com" class="w-full px-4 py-3 rounded-xl bg-limestone dark:bg-void border border-black/10 dark:border-white/10 text-sm text-charcoal dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-champagne-500 transition-colors"/>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="senderMessage" class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">Message</label>
+                  <textarea id="senderMessage" rows="5" required placeholder="Write a message for Shahriar Joy..." class="w-full px-4 py-3 rounded-xl bg-limestone dark:bg-void border border-black/10 dark:border-white/10 text-sm text-charcoal dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-champagne-500 transition-colors resize-none"></textarea>
+                </div>
+
+                <p id="formError" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400"></p>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold bg-charcoal dark:bg-champagne-400 text-gallery dark:text-void hover:opacity-90 active:scale-[0.99] transition-all shadow-lg">
+                    <span>Send Message</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </button>
+                  <a href="mailto:shahriarhossenmd18@gmail.com" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold bg-limestone dark:bg-graphite border border-black/10 dark:border-white/12 hover:border-champagne-500/60 text-charcoal dark:text-white transition-all">
+                    <span>Drop an Email</span>
+                  </a>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MINIMAL FOOTER
+       ========================================================= -->
+  <footer class="relative z-10 border-t border-black/[0.07] dark:border-white/[0.07] py-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <p class="text-xs font-mono text-zinc-500">&copy; <span id="currentYear"></span> <span class="font-sans font-bold text-charcoal dark:text-white">MD. Shahriar Hossain Joy.</span></p>
+      <a href="#home" class="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-500 hover:text-champagne-600 dark:hover:text-champagne-400 transition-colors">
+        <span>Back to top</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       STREAMLINED IMMERSIVE ENGINE
+       (Zero-Lag Ambient 3D Geodesic Sphere, Dual Theme + Giscus Sync,
+        Spotlight Modal, Smooth Reveals & Safe Contact Actions)
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      let isDark = document.documentElement.classList.contains('dark');
+
+      /* ---------------------------------------------------------
+         1. SKILLS & INTERESTS DATASET (For Spotlight Modal)
+         --------------------------------------------------------- */
+      const DETAIL_DATA = [
+        {
+          id: 'gaming',
+          num: '01',
+          cat: 'Skill',
+          title: 'Gaming',
+          summary: 'Exploring game mechanics, gameplay loops, and the innovative technology driving interactive virtual worlds.',
+          tags: ['Game Mechanics', 'Virtual Worlds', 'Play & Explore'],
+        },
+        {
+          id: 'coding',
+          num: '02',
+          cat: 'Core Skill',
+          title: 'Coding',
+          summary: 'Learning the syntax and logic required to create websites and turn abstract ideas into functional digital projects.',
+          tags: ['Web Development', 'JavaScript Logic', 'Building'],
+        },
+        {
+          id: 'trading',
+          num: '03',
+          cat: 'Skill',
+          title: 'Trading',
+          summary: 'Studying market structures, risk management, and financial concepts through continuous observation and practice.',
+          tags: ['Markets', 'Risk Management', 'Discipline'],
+        },
+        {
+          id: 'gamelore',
+          num: '04',
+          cat: 'Interest',
+          title: 'Game Lore',
+          summary: 'Diving deep into the stories, mythology, and detailed world-building of vast game universes.',
+          tags: ['Storytelling', 'World-Building', 'Universes'],
+        },
+        {
+          id: 'hardware',
+          num: '05',
+          cat: 'Interest',
+          title: 'Tech Hardware',
+          summary: 'Following the latest developments in PC components, processors, graphics architecture, and smart devices.',
+          tags: ['PC Components', 'Smart Devices', 'Tech Trends'],
+        },
+        {
+          id: 'startups',
+          num: '06',
+          cat: 'Interest',
+          title: 'Startups',
+          summary: 'Learning how innovative ideas evolve from early concepts into scalable, successful digital businesses.',
+          tags: ['Entrepreneurship', 'Business Models', 'Innovation'],
+        },
+      ];
+
+      /* ---------------------------------------------------------
+         2. MINIMAL TOAST FEEDBACK (Zero alert/confirm)
+         --------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(msg, type = 'success') {
+        try {
+          const box = document.getElementById('toastBox');
+          const txt = document.getElementById('toastMessage');
+          const icon = document.getElementById('toastIcon');
+          if (!box || !txt || !icon) return;
+
+          txt.textContent = msg;
+          if (type === 'error') {
+            icon.className = 'flex-shrink-0 w-6 h-6 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center';
+            icon.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>';
+          } else {
+            icon.className = 'flex-shrink-0 w-6 h-6 rounded-full bg-champagne-500/15 text-champagne-600 dark:text-champagne-400 flex items-center justify-center';
+            icon.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+          }
+
+          box.classList.remove('opacity-0', '-translate-y-3', 'pointer-events-none');
+          box.classList.add('opacity-100', 'translate-y-0');
+
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            box.classList.add('opacity-0', '-translate-y-3', 'pointer-events-none');
+            box.classList.remove('opacity-100', 'translate-y-0');
+          }, 2600);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         3. SYNC GISCUS COMMENTS THEME WITH DUAL THEME MODE
+         --------------------------------------------------------- */
+      function syncGiscusTheme(darkActive) {
+        try {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe || !iframe.contentWindow) return;
+          iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: darkActive ? 'transparent_dark' : 'light' } } },
+            'https://giscus.app'
+          );
+        } catch (e) {
+          // Silently ignore if iframe has not loaded yet
+        }
+      }
+
+      /* ---------------------------------------------------------
+         4. RICH DARK / RICH WHITE MODE TOGGLE + MOBILE MENU
+         --------------------------------------------------------- */
+      let redrawAmbientNow = null;
+      function initHeaderControls() {
+        const themeBtn = document.getElementById('themeToggleBtn');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            try {
+              isDark = !document.documentElement.classList.contains('dark');
+              if (isDark) {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('joy-portfolio-theme', 'dark');
+                showToast('Rich Dark Mode');
+              } else {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('joy-portfolio-theme', 'light');
+                showToast('Rich White Mode');
+              }
+              syncGiscusTheme(isDark);
+              if (typeof redrawAmbientNow === 'function') redrawAmbientNow();
+            } catch (e) {
+              console.error(e);
+            }
+          });
+        }
+
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const menu = document.getElementById('mobileMenu');
+        if (menuBtn && menu) {
+          menuBtn.addEventListener('click', () => {
+            const open = menu.classList.toggle('hidden') === false;
+            menuBtn.setAttribute('aria-expanded', String(open));
+          });
+          menu.querySelectorAll('.mobile-nav-link').forEach((lnk) => {
+            lnk.addEventListener('click', () => {
+              menu.classList.add('hidden');
+              menuBtn.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+      }
+
+      /* ---------------------------------------------------------
+         5. WHISPER-QUIET INTERACTIVE 3D GEODESIC HERO ATMOSPHERE
+            (Lag-Free 60fps Projection, Subtle Mouse Parallax, Auto-Pauses)
+         --------------------------------------------------------- */
+      function initAmbientSphere() {
+        const hero = document.getElementById('home');
+        const canvas = document.getElementById('ambientCanvas');
+        if (!hero || !canvas) return;
+        const ctx = canvas.getContext('2d', { alpha: true });
+        if (!ctx) return;
+
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let w = 0, h = 0, dpr = 1;
+        let rotY = 0, rotX = 0.22;
+        let targetMouseX = 0, targetMouseY = 0;
+        let smoothX = 0, smoothY = 0;
+        let isVisible = true, animId = null;
+
+        // Lightweight Fibonacci Sphere (84 points for silky smooth mobile & desktop performance)
+        const N = 84;
+        const points = [];
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        for (let i = 0; i < N; i++) {
+          const y = 1 - (i / (N - 1)) * 2;
+          const r = Math.sqrt(1 - y * y);
+          const theta = goldenAngle * i;
+          points.push({
+            x: Math.cos(theta) * r,
+            y: y,
+            z: Math.sin(theta) * r,
+            gold: i % 5 === 0,
+          });
+        }
+
+        // Single Subtle Orbital Halo
+        const ring = [];
+        for (let i = 0; i < 48; i++) {
+          const a = (i / 48) * Math.PI * 2;
+          ring.push({ x: Math.cos(a) * 1.38, y: Math.sin(a) * 0.24, z: Math.sin(a) * 1.38 });
+        }
+
+        function resize() {
+          const rect = hero.getBoundingClientRect();
+          w = Math.max(rect.width, 300);
+          h = Math.max(rect.height, 420);
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function project(px, py, pz, cx, cy, radius) {
+          const rY = rotY + smoothX * 0.45;
+          const rX = rotX + smoothY * 0.3;
+          const cosY = Math.cos(rY), sinY = Math.sin(rY);
+          const cosX = Math.cos(rX), sinX = Math.sin(rX);
+
+          const x1 = px * cosY - pz * sinY;
+          const z1 = px * sinY + pz * cosY;
+          const y2 = py * cosX - z1 * sinX;
+          const z2 = py * sinX + z1 * cosX;
+
+          const fov = 3.4;
+          const scale = fov / (fov + z2);
+          return {
+            sx: cx + x1 * radius * scale,
+            sy: cy + y2 * radius * scale,
+            z: z2,
+            scale: scale,
+          };
+        }
+
+        function render() {
+          ctx.clearRect(0, 0, w, h);
+
+          const cx = w >= 1024 ? w * 0.68 : w * 0.5;
+          const cy = w >= 1024 ? h * 0.52 : h * 0.36;
+          const radius = Math.min(w, h) * (w >= 1024 ? 0.36 : 0.42);
+
+          if (!prefersReduced) {
+            rotY += 0.0028;
+            smoothX += (targetMouseX - smoothX) * 0.04;
+            smoothY += (targetMouseY - smoothY) * 0.04;
+          }
+
+          const proj = points.map((p) => ({
+            ...project(p.x, p.y, p.z, cx, cy, radius),
+            gold: p.gold,
+          }));
+
+          // Delicate Geodesic Mesh Lines
+          const rgb = isDark ? '229, 193, 88' : '158, 115, 24';
+          ctx.lineWidth = 0.65;
+          const maxDistSq = radius * radius * 0.22;
+          for (let i = 0; i < proj.length; i++) {
+            const a = proj[i];
+            if (a.z > 0.35) continue;
+            for (let j = i + 1; j < proj.length; j++) {
+              const b = proj[j];
+              if (b.z > 0.35) continue;
+              const dx = a.sx - b.sx;
+              const dy = a.sy - b.sy;
+              if (dx * dx + dy * dy < maxDistSq) {
+                const alpha = Math.max(0.02, (0.5 - (a.z + b.z) * 0.45) * (isDark ? 0.22 : 0.16));
+                ctx.strokeStyle = 'rgba(' + rgb + ',' + alpha.toFixed(3) + ')';
+                ctx.beginPath();
+                ctx.moveTo(a.sx, a.sy);
+                ctx.lineTo(b.sx, b.sy);
+                ctx.stroke();
+              }
+            }
+          }
+
+          // Whisper-thin Orbital Ring
+          const pRing = ring.map((p) => project(p.x, p.y, p.z, cx, cy, radius));
+          ctx.beginPath();
+          for (let i = 0; i < pRing.length; i++) {
+            if (i === 0) ctx.moveTo(pRing[i].sx, pRing[i].sy);
+            else ctx.lineTo(pRing[i].sx, pRing[i].sy);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = isDark ? 'rgba(229, 193, 88, 0.18)' : 'rgba(158, 115, 24, 0.16)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Nodes
+          for (let i = 0; i < proj.length; i++) {
+            const p = proj[i];
+            const alpha = Math.min(0.85, Math.max(0.1, (1 - p.z) * 0.45));
+            const r = (p.gold ? 2.1 : 1.3) * p.scale;
+            ctx.beginPath();
+            ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+            if (p.gold) {
+              ctx.fillStyle = isDark ? 'rgba(229, 193, 88,' + alpha + ')' : 'rgba(158, 115, 24,' + alpha + ')';
+            } else {
+              ctx.fillStyle = isDark ? 'rgba(244, 244, 245,' + (alpha * 0.55) + ')' : 'rgba(11, 12, 16,' + (alpha * 0.35) + ')';
+            }
+            ctx.fill();
+          }
+
+          if (isVisible && !document.hidden && !prefersReduced) {
+            animId = window.requestAnimationFrame(render);
+          } else {
+            animId = null;
+          }
+        }
+
+        function startLoop() {
+          if (!animId && isVisible && !document.hidden && !prefersReduced) render();
+        }
+
+        redrawAmbientNow = () => {
+          if (prefersReduced || !animId) render();
+        };
+
+        if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+          window.addEventListener('mousemove', (e) => {
+            targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+            targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+          }, { passive: true });
+        }
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            isVisible = entries[0] ? entries[0].isIntersecting : true;
+            if (isVisible) startLoop();
+          }, { threshold: 0.02 });
+          io.observe(hero);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && isVisible) startLoop();
+        });
+
+        let rTimer = null;
+        window.addEventListener('resize', () => {
+          if (rTimer) clearTimeout(rTimer);
+          rTimer = setTimeout(() => { resize(); render(); }, 150);
+        });
+
+        resize();
+        render();
+      }
+
+      /* ---------------------------------------------------------
+         6. SUBTLE 3D HERO MONOLITH TILT & BENTO SPOTLIGHT
+         --------------------------------------------------------- */
+      function initHoverDepth() {
+        const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (!canHover) return;
+
+        const stage = document.getElementById('portraitStage');
+        const sheen = document.getElementById('portraitSheen');
+        if (stage) {
+          stage.addEventListener('mousemove', (e) => {
+            const r = stage.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            stage.style.transform = 'perspective(1100px) rotateX(' + (-(py - 0.5) * 6).toFixed(2) + 'deg) rotateY(' + ((px - 0.5) * 6).toFixed(2) + 'deg)';
+            if (sheen) {
+              sheen.style.background = 'radial-gradient(circle at ' + (px * 100).toFixed(1) + '% ' + (py * 100).toFixed(1) + '%, rgba(255,255,255,0.16), transparent 55%)';
+            }
+          });
+          stage.addEventListener('mouseleave', () => {
+            stage.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
+          });
+        }
+
+        document.querySelectorAll('.bento-tile').forEach((tile) => {
+          tile.addEventListener('mousemove', (e) => {
+            const r = tile.getBoundingClientRect();
+            tile.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+            tile.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+          }, { passive: true });
+        });
+      }
+
+      /* ---------------------------------------------------------
+         7. SCROLL PROGRESS, ACTIVE NAV & GPU REVEAL
+         --------------------------------------------------------- */
+      function initScrollUX() {
+        const progressEl = document.getElementById('scrollProgress');
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(() => {
+              const dh = document.documentElement.scrollHeight - window.innerHeight;
+              const p = dh > 0 ? Math.min(Math.max(window.scrollY / dh, 0), 1) : 0;
+              if (progressEl) progressEl.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+
+        // Reveal on Scroll (Once)
+        const reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          const revObs = new IntersectionObserver((entries, obs) => {
+            entries.forEach((en) => {
+              if (en.isIntersecting) {
+                en.target.classList.add('is-visible');
+                obs.unobserve(en.target);
+              }
+            });
+          }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+          reveals.forEach((el) => revObs.observe(el));
+        } else {
+          reveals.forEach((el) => el.classList.add('is-visible'));
+        }
+
+        // Active Top Nav Highlight
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = ['about', 'skills', 'interests', 'comments', 'contact']
+          .map((id) => document.getElementById(id))
+          .filter(Boolean);
+
+        if ('IntersectionObserver' in window && sections.length) {
+          const secObs = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              if (en.isIntersecting) {
+                const id = en.target.id;
+                navLinks.forEach((lnk) => {
+                  const active = lnk.getAttribute('data-nav') === id;
+                  lnk.classList.toggle('text-charcoal', active);
+                  lnk.classList.toggle('dark:text-white', active);
+                  lnk.classList.toggle('font-semibold', active);
+                  lnk.classList.toggle('text-zinc-500', !active);
+                  lnk.classList.toggle('dark:text-zinc-400', !active);
+                });
+              }
+            });
+          }, { threshold: 0.28 });
+          sections.forEach((s) => secObs.observe(s));
+        }
+      }
+
+      /* ---------------------------------------------------------
+         8. CLICKABLE SPOTLIGHT MODAL FOR SKILLS & INTERESTS
+         --------------------------------------------------------- */
+      function initModal() {
+        const tiles = document.querySelectorAll('.detail-tile');
+        const modal = document.getElementById('dossierModal');
+        const panel = document.getElementById('modalPanel');
+        const closeBtn = document.getElementById('modalCloseBtn');
+        const prevBtn = document.getElementById('modalPrevBtn');
+        const nextBtn = document.getElementById('modalNextBtn');
+        const mIdx = document.getElementById('modalIndex');
+        const mCat = document.getElementById('modalCategory');
+        const mTitle = document.getElementById('modalTitle');
+        const mSum = document.getElementById('modalSummary');
+        const mTags = document.getElementById('modalTags');
+        const mCnt = document.getElementById('modalCounter');
+
+        let currentIdx = 0;
+
+        function renderModal(index) {
+          currentIdx = (index + DETAIL_DATA.length) % DETAIL_DATA.length;
+          const item = DETAIL_DATA[currentIdx];
+          mIdx.textContent = item.num;
+          mCat.textContent = item.cat;
+          mTitle.textContent = item.title;
+          mSum.textContent = item.summary;
+          mCnt.textContent = (currentIdx + 1) + ' / ' + DETAIL_DATA.length;
+          mTags.innerHTML = item.tags
+            .map((tg) => '<span class="px-3 py-1 rounded-lg bg-limestone dark:bg-graphite border border-black/[0.08] dark:border-white/10 text-xs font-mono text-zinc-700 dark:text-zinc-300">' + tg + '</span>')
+            .join('');
+        }
+
+        function openModalById(id) {
+          const found = DETAIL_DATA.findIndex((i) => i.id === id);
+          if (found === -1 || !modal || !panel) return;
+          renderModal(found);
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          requestAnimationFrame(() => {
+            panel.classList.remove('scale-95', 'opacity-0');
+            panel.classList.add('scale-100', 'opacity-100');
+          });
+        }
+
+        function closeModal() {
+          if (!modal || !panel) return;
+          panel.classList.add('scale-95', 'opacity-0');
+          panel.classList.remove('scale-100', 'opacity-100');
+          setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }, 180);
+        }
+
+        tiles.forEach((t) => {
+          t.addEventListener('click', () => openModalById(t.getAttribute('data-id')));
+          t.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openModalById(t.getAttribute('data-id'));
+            }
+          });
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (prevBtn) prevBtn.addEventListener('click', () => renderModal(currentIdx - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => renderModal(currentIdx + 1));
+        if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
+        });
+      }
+
+      /* ---------------------------------------------------------
+         9. SAFE CLIPBOARD COPY & CONTACT FORM VALIDATION
+         --------------------------------------------------------- */
+      function initContact() {
+        document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const addr = 'shahriarhossenmd18@gmail.com';
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = addr;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              ta.style.left = '-9999px';
+              document.body.appendChild(ta);
+              ta.select();
+              ta.setSelectionRange(0, addr.length);
+              const ok = document.execCommand('copy');
+              document.body.removeChild(ta);
+              showToast(ok ? 'Email copied to clipboard' : 'Email: ' + addr);
+            } catch (e) {
+              showToast('Email: ' + addr);
+            }
+          });
+        });
+
+        const form = document.getElementById('contactForm');
+        const errEl = document.getElementById('formError');
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            try {
+              const name = document.getElementById('senderName').value.trim();
+              const email = document.getElementById('senderEmail').value.trim();
+              const msg = document.getElementById('senderMessage').value.trim();
+
+              if (!name || !email || !msg) {
+                if (errEl) { errEl.textContent = 'Please fill in your name, email, and message.'; errEl.classList.remove('hidden'); }
+                showToast('Please complete all fields', 'error');
+                return;
+              }
+              if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                if (errEl) { errEl.textContent = 'Please enter a valid email address.'; errEl.classList.remove('hidden'); }
+                showToast('Invalid email address', 'error');
+                return;
+              }
+
+              if (errEl) errEl.classList.add('hidden');
+              form.reset();
+              showToast('Message ready! Joy will get back to you.');
+            } catch (err) {
+              showToast('Something went wrong. Please try again.', 'error');
+            }
+          });
+        }
+      }
+
+      /* ---------------------------------------------------------
+         10. BOOTSTRAP ON WINDOW LOAD
+         --------------------------------------------------------- */
+      window.onload = function () {
+        try {
+          const yEl = document.getElementById('currentYear');
+          if (yEl) yEl.textContent = new Date().getFullYear();
+
+          initHeaderControls();
+          initAmbientSphere();
+          initHoverDepth();
+          initScrollUX();
+          initModal();
+          initContact();
+
+          // Sync Giscus once loaded if user had White Mode saved
+          if (!isDark) {
+            setTimeout(() => syncGiscusTheme(false), 1800);
+          }
+        } catch (e) {
+          console.error('Initialization failed:', e);
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
